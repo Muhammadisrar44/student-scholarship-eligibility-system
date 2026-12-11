@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>University Financial Aid Office — Student Scholarship Eligibility Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="office-badge">
+          <span class="badge-dot"></span>
+          <span>UNIVERSITY FINANCIAL AID OFFICE</span>
+        </div>
+        <h1>Student Scholarship Eligibility Portal</h1>
+        <p class="subtitle">Official merit-sum-need screening and automated fee-waiver evaluation</p>
+      </div>
+
+      <div class="rules-widget" id="rulesWidget">
+        <span class="rules-label">Check Eligibility Rules:</span>
+        <div class="rule-pills" role="group" aria-label="Scholarship Policy Rules">
+          <button type="button" class="rule-pill-btn" data-rule="marks" aria-expanded="false">
+            <span class="pill-dot"></span> Academic Marks
+          </button>
+          <button type="button" class="rule-pill-btn" data-rule="attendance" aria-expanded="false">
+            <span class="pill-dot"></span> Attendance
+          </button>
+          <button type="button" class="rule-pill-btn" data-rule="income" aria-expanded="false">
+            <span class="pill-dot"></span> Family Income
+          </button>
+        </div>
+
+        <div id="rulePopover" class="rule-popover hidden" role="region" aria-live="polite">
+          <div class="popover-head">
+            <strong id="popoverTitle">Rule Details</strong>
+            <button type="button" id="closePopoverBtn" class="popover-close" aria-label="Close rule details">&times;</button>
+          </div>
+          <div class="popover-metric" id="popoverMetric">-</div>
+          <p class="popover-desc" id="popoverDesc">-</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <section class="card form-card" aria-labelledby="form-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="form-heading">Applicant Screening Form</h2>
+          <p class="card-desc">Enter student details below or select a quick scenario to run an instant evaluation.</p>
+        </div>
+      </div>
+
+      <div class="preset-section">
+        <span class="section-label">Quick Test Scenarios</span>
+        <div class="preset-cards" role="group" aria-label="Sample Applicant Cases">
+          <button type="button" class="preset-card" data-preset="full">
+            <span class="preset-tag tag-full">100% Waiver</span>
+            <strong>Full Scholarship</strong>
+            <small>93.5% Marks &bull; Rs. 36,000</small>
+          </button>
+
+          <button type="button" class="preset-card" data-preset="partial">
+            <span class="preset-tag tag-partial">50% Waiver</span>
+            <strong>Partial Scholarship</strong>
+            <small>84.0% Marks &bull; Rs. 47,500</small>
+          </button>
+
+          <button type="button" class="preset-card" data-preset="ineligible">
+            <span class="preset-tag tag-ineligible">Rejected</span>
+            <strong>Ineligible Case</strong>
+            <small>76.0% Marks &bull; Rs. 62,000</small>
+          </button>
+        </div>
+      </div>
+
+      <form id="scholarshipForm" novalidate>
+        <div class="field-group">
+          <div class="label-row">
+            <label for="studentName">Student Full Name</label>
+            <span class="field-hint">Required</span>
+          </div>
+          <div class="input-shell">
+            <input
+              type="text"
+              id="studentName"
+              name="studentName"
+              maxlength="80"
+              placeholder="e.g. Muhammad Israr"
+              required
+            />
+          </div>
+          <small class="error-msg" id="nameError"></small>
+        </div>
+
+        <div class="metrics-input-grid">
+          <div class="metric-input-card" id="marksCard">
+            <div class="label-row">
+              <label for="marks">Academic Marks</label>
+              <span class="live-pill" id="marksLivePill">0 – 100%</span>
+            </div>
+            <div class="input-with-unit">
+              <input
+                type="number"
+                id="marks"
+                name="marks"
+                min="0"
+                max="100"
+                step="0.01"
+                placeholder="85.00"
+                required
+              />
+              <span class="unit-tag">%</span>
+            </div>
+            <small class="rule-caption">Percentage obtained in last exam</small>
+            <small class="error-msg" id="marksError"></small>
+          </div>
+
+          <div class="metric-input-card" id="attendanceCard">
+            <div class="label-row">
+              <label for="attendance">Class Attendance</label>
+              <span class="live-pill" id="attendanceLivePill">0 – 100%</span>
+            </div>
+            <div class="input-with-unit">
+              <input
+                type="number"
+                id="attendance"
+                name="attendance"
+                min="0"
+                max="100"
+                step="0.01"
+                placeholder="90.00"
+                required
+              />
+              <span class="unit-tag">%</span>
+            </div>
+            <small class="rule-caption">Overall semester attendance rate</small>
+            <small class="error-msg" id="attendanceError"></small>
+          </div>
+        </div>
+
+        <div class="metric-input-card income-card" id="incomeCard">
+          <div class="label-row">
+            <label for="income">Monthly Family Income</label>
+            <span class="live-pill" id="incomeLivePill">PKR / Month</span>
+          </div>
+          <div class="input-with-unit">
+            <span class="unit-prefix">Rs.</span>
+            <input
+              type="number"
+              id="income"
+              name="income"
+              min="0"
+              step="1"
+              placeholder="42000"
+              required
+            />
+            <span class="unit-tag">PKR / mo</span>
+          </div>
+          <small class="rule-caption">Total verified household income per month</small>
+          <small class="error-msg" id="incomeError"></small>
+        </div>
+
+        <div class="button-bar">
+          <button type="submit" class="btn-primary">Evaluate Eligibility</button>
+          <button type="button" id="resetBtn" class="btn-outline">Reset Form</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card report-card-panel" aria-labelledby="report-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="report-heading">Official Evaluation Report</h2>
+          <p class="card-desc">Automated eligibility breakdown and financial aid decision.</p>
+        </div>
+        <div class="report-tools">
+          <button type="button" id="downloadSlipBtn" class="btn-outline btn-sm" disabled>Download Slip</button>
+          <button type="button" id="printBtn" class="btn-outline btn-sm" disabled>Print / PDF</button>
+        </div>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <div class="empty-badge">Ready for Evaluation</div>
+        <h3>No Evaluation Report Generated</h3>
+        <p>Fill out the applicant form on the left or click any quick scenario card to generate the official scholarship decision.</p>
+      </div>
+
+      <div id="reportCard" class="report-content hidden">
+        <div class="decision-banner" id="statusBanner">
+          <div class="decision-left">
+            <span class="decision-pill" id="statusTag">ELIGIBLE</span>
+            <h3 id="awardTitle">Full Scholarship</h3>
+            <p class="award-sub" id="awardSub">100% Tuition Fee Waiver Approved</p>
+          </div>
+          <div class="applicant-box">
+            <span class="applicant-caption">Applicant Name</span>
+            <strong id="reportName">-</strong>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-tile" id="marksBox">
+            <div class="tile-top">
+              <span class="tile-label">Academic Marks</span>
+              <span class="tile-status" id="marksTileStatus">Pass</span>
+            </div>
+            <strong class="tile-value" id="reportMarks">-</strong>
+            <span class="tile-target">Policy Threshold: &ge; 80.00%</span>
+          </div>
+
+          <div class="summary-tile" id="attendanceBox">
+            <div class="tile-top">
+              <span class="tile-label">Attendance</span>
+              <span class="tile-status" id="attendanceTileStatus">Pass</span>
+            </div>
+            <strong class="tile-value" id="reportAttendance">-</strong>
+            <span class="tile-target">Policy Threshold: &ge; 85.00%</span>
+          </div>
+
+          <div class="summary-tile" id="incomeBox">
+            <div class="tile-top">
+              <span class="tile-label">Family Income</span>
+              <span class="tile-status" id="incomeTileStatus">Pass</span>
+            </div>
+            <strong class="tile-value" id="reportIncome">-</strong>
+            <span class="tile-target">Policy Limit: &le; Rs. 50,000</span>
+          </div>
+        </div>
+
+        <div id="decisionDetails" class="remarks-panel"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-credit">
+        <strong>Muhammad Israr</strong> &bull; Student Scholarship Eligibility System
+      </div>
+      <div class="footer-links">
+        <a href="https://www.muhammadisrar.online" target="_blank" rel="noopener noreferrer" class="footer-btn">
+          <span class="f-dot"></span> Website
+        </a>
+        <a href="mailto:muhammadisrar0328@gmail.com" class="footer-btn">
+          <span class="f-dot"></span> Email
+        </a>
+        <a href="https://github.com/muhammadisrar44" target="_blank" rel="noopener noreferrer" class="footer-btn">
+          <span class="f-dot"></span> GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
